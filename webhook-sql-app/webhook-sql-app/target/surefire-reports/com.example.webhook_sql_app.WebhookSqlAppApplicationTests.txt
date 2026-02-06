@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.webhook_sql_app.WebhookSqlAppApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.048 s -- in com.example.webhook_sql_app.WebhookSqlAppApplicationTests
