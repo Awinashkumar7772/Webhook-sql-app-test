@@ -53,15 +53,15 @@ public class WebhookService {
 
     private String getFinalSql() {
         return """
-        SELECT d.DEPARTMENT_NAME,
-               ROUND(AVG(TIMESTAMPDIFF(YEAR, e.DOB, CURDATE())),2) AS AVERAGE_AGE,
-               GROUP_CONCAT(CONCAT(e.FIRST_NAME,' ',e.LAST_NAME) SEPARATOR ', ')
-        FROM EMPLOYEE e
-        JOIN PAYMENTS p ON e.EMP_ID = p.EMP_ID
-        JOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_ID
-        WHERE p.AMOUNT > 70000
-        GROUP BY d.DEPARTMENT_ID, d.DEPARTMENT_NAME
-        ORDER BY d.DEPARTMENT_ID DESC;
+               Select d.department_name,
+               round(avg(timestamodiff(year, e.DOB, curdate())),2) AS average_age,
+               group_concat(concat(e.FIRST_NAME,' ',e.LAST_NAME) separator ', ')
+        from employee e
+        join payments p ON e.EMP_ID = p.EMP_ID
+        join department d ON e.DEPARTMENT = d.DEPARTMENT_ID
+        where p.AMOUNT > 70000
+        group by d.DEPARTMENT_ID, d.DEPARTMENT_NAME
+        order by d.DEPARTMENT_ID DESC;
         """;
     }
 
@@ -79,3 +79,4 @@ public class WebhookService {
         System.out.println("SQL submitted successfully");
     }
 }
+
